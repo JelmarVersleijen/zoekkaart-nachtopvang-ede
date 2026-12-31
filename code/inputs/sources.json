@@ -1,0 +1,71 @@
+{
+  "dates": {
+    "fetched": "2026-12-30",
+    "osm": "2026-12-09"
+  },
+  "selection": {
+    "existing": 84586,
+    "with_address": 45149,
+    "not_residential": 9475,
+    "large_enough": 1796,
+    "no_school_or_childcare": 1701,
+    "on_the_map": 1703
+  },
+  "files": {
+    "municipality.fgb": {
+      "source": "Bestuurlijke gebieden, Kadaster, PDOK (2026-12-30)",
+      "sha256": "1ffac83b4a5138b90dae06a8384838c963634e12e0f4cd03b15232f8260271d6"
+    },
+    "buildings.fgb": {
+      "source": "BAG, Kadaster, PDOK (2026-12-30)",
+      "sha256": "24e37cd54a876a07190aa41d800a4289289304be7701b065f2ebada0785ec3d8"
+    },
+    "homes.fgb": {
+      "source": "BAG, Kadaster, PDOK (2026-12-30)",
+      "sha256": "d9833ae92111024cf2272bf6a8baa3546524b64eeccd2307864bd443d70c2f80"
+    },
+    "cbs_squares_2025.fgb": {
+      "source": "CBS, cbs_vk100_2025_v1.gpkg (sha256 6c877fec04d007c85f1a166620d57a2a7c7f6599b6fa5c04ef5d28503e0a9379)",
+      "sha256": "4f86286992b33b07c7f4d8111b494ba71efefd62bd6b973c8acffe4c592db736"
+    },
+    "schools_childcare.fgb": {
+      "source": "Town of Ede: the points of the report (DUO, LRK, OpenStreetMap). Other towns: DUO and Landelijk Register Kinderopvang (2026-12-30), address point from PDOK, and OpenStreetMap, gelderland-261209.osm.pbf (sha256 0dc94752cb19d3e0866af4ca1588d7cab49f086ba7060b4c875e2d84d904573b)",
+      "sha256": "af68a2be98ea4f1f7885a478fae69af198fc0a66d22bdfc7f761f936b9da28df"
+    },
+    "play_places.fgb": {
+      "source": "OpenStreetMap, gelderland-261209.osm.pbf (sha256 0dc94752cb19d3e0866af4ca1588d7cab49f086ba7060b4c875e2d84d904573b), and BGT, PDOK (2026-12-30)",
+      "sha256": "6d9d387c6f8a9e84a727af8e1bac6f7129f445b654b8ae33947f99a81854eb97"
+    },
+    "dense_green.fgb": {
+      "source": "BGT, PDOK (2026-12-30)",
+      "sha256": "73434cbb89387a05332525db8b7df417974fc991f447be5d9b1973a1aa7311fd"
+    },
+    "natura2000.fgb": {
+      "source": "Natura 2000, RVO, PDOK (2026-12-30)",
+      "sha256": "4503e015a83f1a1ab2cd04c9227c80b6799f6ae017b7713e41f740df506c18f4"
+    },
+    "walking_network.fgb": {
+      "source": "OpenStreetMap, gelderland-261209.osm.pbf (sha256 0dc94752cb19d3e0866af4ca1588d7cab49f086ba7060b4c875e2d84d904573b)",
+      "sha256": "f9bd06cca7cef949ec351929673ba0cfbcc9f9b0ef7d4a87c2f37e93700e308c"
+    },
+    "candidate_locations.fgb": {
+      "source": "Gemeente Ede, Bijlage 3 Beoordeling longlist nachtopvang (12 December 2025). Points: the report",
+      "sha256": "75f0d88e7ac9cad3b31f9eb1486cb0322dadb72d5646b49c40fa1092dab3309d"
+    },
+    "light_poles.fgb": {
+      "source": "BGT, PDOK (2026-12-30)",
+      "sha256": "1b0970bcad060e943e35a5a426bfa7a6d4caefa9121730a8facee97daaf97a2b"
+    },
+    "zoning.csv": {
+      "source": "PDOK Ruimtelijke plannen, enkelbestemming, most recently adopted plan at every point (2026-12-30)",
+      "sha256": "794716bebf858035fb32934a84c19db2f79d96786984036e2f33f5e16f42dd01"
+    },
+    "free_ground.asc": {
+      "source": "BGT, PDOK (2026-12-31)",
+      "sha256": "f78cad641e77a6a0688823dbd581467bd671d302b219509296dcdc409c460657"
+    },
+    "background.webp": {
+      "source": "BRT Achtergrondkaart grijs, Kadaster, PDOK, CC BY 4.0 (2026-12-30)"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoekkaart nachtopvang Ede</title>
+<meta name="description" content="Stel de eisen voor een nachtopvang in Ede zelf in en zie welke gebouwen of andere plekken voldoen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23257de0'/%3E%3Cpath d='M4 6h8M4 10h8' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='10' cy='6' r='1.9' fill='white'/%3E%3Ccircle cx='6' cy='10' r='1.9' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="buildings">
+<div class="panel" id="panel">
+  <header class="intro">
+    <h1>Zoekkaart nachtopvang Ede</h1>
+    <p>De kaart begint met de eisen van de gemeente. Verschuif ze en zie meteen wat er voldoet.</p>
+  </header>
+
+  <section class="result" id="result" aria-label="Uitkomst">
+    <div class="choice" role="radiogroup" aria-label="Waar zoek je?">
+      <label><input type="radio" name="view" value="buildings" checked><span>Bestaande gebouwen</span></label>
+      <label><input type="radio" name="view" value="zones"><span>Andere plekken</span></label>
+    </div>
+    <div class="count" id="count-line"><span id="count-live" aria-live="polite"><strong id="count"></strong> <span id="count-text">Kaart wordt geladen</span></span></div>
+    <button type="button" id="reset" class="text-button" title="Terug naar de eisen van de gemeente">Begin opnieuw</button>
+    <p class="caveat for-buildings">Of ze vrij zijn, staat niet op de kaart.</p>
+    <p class="caveat for-zones">Of bouwen er mag of kan, staat niet op de kaart.</p>
+  </section>
+
+  <section class="info which for-zones" id="info-zones" hidden>
+    <h2>Wat zijn andere plekken?</h2>
+    <p>De hele gemeente, verdeeld in zones van 25 bij 25 meter. Zo zie je waar nieuwbouw of tijdelijke units aan de eisen zouden voldoen.</p>
+    <p>Een zone valt af als er te weinig grond is zonder straat, water of gebouw. De kaart begint met minstens 441 m², want zoveel vloer vraagt de gemeente.</p>
+    <p>Tuinen, weilanden en bos doen wel mee. Kijk daarom op de luchtfoto wat er nu is.</p>
+    <p>Van de looproutes telt alleen de kortste.</p>
+  </section>
+
+  <section class="info which for-buildings" id="info-buildings" hidden>
+    <h2>Welke gebouwen tellen mee?</h2>
+    <p>Een pand telt mee als er minstens één adres van 300 m² of meer in zit met een andere functie dan alleen wonen.</p>
+    <h3>Wel</h3>
+    <ul>
+      <li>Panden zonder woningen, zoals een kantoor, winkel, bedrijf, kerk of hotel.</li>
+      <li>Panden met woningen én een ander groot adres, zoals een winkel onder appartementen.</li>
+      <li>Adressen met wonen én een andere functie, zoals een boerderij of een zorginstelling.</li>
+    </ul>
+    <h3>Niet</h3>
+    <ul>
+      <li>Woongebouwen: panden met alleen een woonfunctie, of met een woonfunctie en een overige gebruiksfunctie. Dat laatste is dan een garage of berging.</li>
+      <li>Panden waar nu een school of kinderopvang in zit.</li>
+    </ul>
+    <h3>Twee uitzonderingen</h3>
+    <p>Gebouw 85/86 en Klinkenbergerweg 4 zijn woongebouwen, maar tellen mee omdat ze op de longlist van de gemeente staan.</p>
+    <p>Zo blijven er <span id="buildings-counted"></span> van de <span id="buildings-existing"></span> panden in de gemeente over. De andere zijn vooral woningen, schuren zonder eigen adres, vakantiehuisjes en losse garages.</p>
+    <p>De functies en oppervlaktes komen uit de BAG van het Kadaster. Een adres heet daar een verblijfsobject.</p>
+  </section>
+
+  <form id="criteria" class="criteria" autocomplete="off">
+    <p class="shelter-note" id="shelter-note"><span id="shelter-text"></span> <button type="button" id="shelter-reset" class="text-button" hidden>Zet terug</button></p>
+  </form>
+
+  <footer class="about">
+    <button type="button" id="share" class="text-button" hidden>Kopieer een link naar deze instelling</button>
+    <details>
+      <summary>Over deze kaart</summary>
+      <h3>Wat er op staat</h3>
+      <p>Bovenaan kies je tussen <b>bestaande gebouwen</b> en <b>andere plekken</b>: zones van 25 bij 25 meter in de hele gemeente. Wat er precies meetelt, staat bij de i naast de uitkomst.</p>
+      <h3>Wat er niet op staat</h3>
+      <p>Of een gebouw vrij is, of je op een plek mag bouwen, en wat het kost. Ook de eisen over parkeren, een eigen ingang en buitenruimte staan er niet op, want daar zijn geen open gegevens over.</p>
+      <h3>Hoe er gemeten is</h3>
+      <p>Bij elk schuifje, vinkje en elke kaartlaag staat een i met uitleg en de gebruikte gegevens. Als je een plek kiest, toont de kaart de kortste looproute en hooguit twee andere.</p>
+      <h3>Bronnen</h3>
+      <p>Kadaster (BAG, BGT, BRT, ruimtelijke plannen), CBS 2025, OpenStreetMap-bijdragers, DUO, Landelijk Register Kinderopvang en RVO (Natura 2000). De eisen komen uit de selectiecriteria nachtopvang van de gemeente Ede, november 2025.</p>
+      <p>Gegevens opgehaald op <span id="fetched"></span>. Deze kaart is niet van de gemeente Ede.</p>
+    </details>
+  </footer>
+</div>
+
+<main class="mapspace">
+  <div id="map" role="application" aria-label="Kaart van de gemeente Ede"></div>
+  <div class="choice" id="background-choice" role="radiogroup" aria-label="Achtergrond">
+    <label><input type="radio" name="background" value="map" checked><span>Kaart</span></label>
+    <label><input type="radio" name="background" value="photo"><span>Luchtfoto</span></label>
+  </div>
+  <details class="layers" id="layers" open><summary>Kaartlagen</summary></details>
+  <details class="legend" open><summary>Legenda</summary><ul id="legend"></ul></details>
+  <section class="place" id="place" aria-label="Gekozen plek" hidden></section>
+</main>
+
+<img id="background" src="background.webp" alt="" hidden>
+<noscript>Deze kaart heeft JavaScript nodig.</noscript>
+<script src="leaflet/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="unpack.js"></script>
+<script src="walking.js"></script>
+<script src="criteria.js"></script>
+<script src="areas.js"></script>
+<script src="map.js"></script>
+</body>
+</html>

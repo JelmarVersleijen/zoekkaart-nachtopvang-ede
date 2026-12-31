@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachtopvang in Ede: rapport, infographic en zoekkaart</title>
+<meta name="description" content="Het rapport en de infographic van het Buurtcomité Prins Mauritskazerne over de nachtopvang in De Majoor, en een kaart waarop je de eisen voor een nachtopvang zelf instelt.">
+<meta property="og:title" content="Nachtopvang in Ede: rapport, infographic en zoekkaart">
+<meta property="og:locale" content="nl_NL">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23257de0'/%3E%3Cpath d='M4 6h8M4 10h8' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='10' cy='6' r='1.9' fill='white'/%3E%3Ccircle cx='6' cy='10' r='1.9' fill='white'/%3E%3C/svg%3E">
+<style>
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("kaart/fonts/source-sans-3.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root {
+  --ink: #14233a;
+  --title: #1f3a5f;
+  --grey: #566375;
+  --line: #dde3ea;
+  --surface: #f0f3f7;
+  --blue-text: #1a62b5;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(32px, 7vw, 76px) clamp(18px, 4vw, 40px) 36px;
+  font: 400 18px/1.5 "Source Sans 3", system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(32px, 5vw, 44px); font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; color: var(--title); }
+h1::before { content: ""; display: block; width: 76px; height: 4px; margin-bottom: 18px; background: var(--title); }
+.intro { max-width: 36em; margin-top: 12px; }
+
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px clamp(24px, 3vw, 36px); margin-top: 42px; }
+.item { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+.picture { width: 100%; aspect-ratio: 8 / 5; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
+h2 { margin-top: 18px; font-size: 24px; font-weight: 700; line-height: 1.2; }
+.item p { margin-top: 6px; }
+
+/* The cover of the report, drawn so that it stays right when a new version comes */
+.cover { container-type: inline-size; display: flex; justify-content: center; padding-top: 7%; }
+.cover div { width: 56cqw; height: 80cqw; padding: 13cqw 6cqw 0; background: #fff; box-shadow: 0 2px 14px rgb(20 35 58 / 0.18); font-size: 3cqw; line-height: 1.35; white-space: nowrap; color: var(--grey); }
+.cover div::before { content: ""; display: block; width: 9cqw; height: 0.5cqw; margin-bottom: 2cqw; background: var(--title); }
+.cover b { display: block; font-size: 4.2cqw; color: var(--title); }
+
+/* The top of the infographic, as a sheet of paper like the cover */
+.sheet { padding: 7% 16% 0; }
+.sheet img { height: auto; box-shadow: 0 2px 14px rgb(20 35 58 / 0.18); }
+
+/* One link per item, and the whole item can be clicked */
+.button { margin-top: 16px; padding: 10px 18px; border-radius: 7px; background: var(--blue-text); font-weight: 600; line-height: 1.35; color: #fff; text-decoration: none; }
+.button::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+.item:hover .button { background: #124a8b; }
+.button:focus-visible { outline: none; }
+.button:focus-visible::after { outline: 3px solid #257de0; outline-offset: 6px; }
+
+footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 16px; color: var(--grey); }
+footer a { color: var(--blue-text); text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Nachtopvang in Ede</h1>
+  <p class="intro">Op 1 december 2026 koos het college van Ede De Majoor als vaste plek voor de nachtopvang. Hier staan het rapport en de infographic van het Buurtcomité Prins Mauritskazerne, en een kaart waarop je zelf naar plekken zoekt.</p>
+</header>
+
+<main>
+  <section class="item">
+    <div class="picture cover" aria-hidden="true"><div><b>Nachtopvang De Majoor</b>Omgevingsanalyse</div></div>
+    <h2>Het rapport</h2>
+    <p>Wat ligt er rond De Majoor, en hoe verhoudt dat zich tot de andere locaties die de gemeente in 2025 vergeleek? Met alle bronnen.</p>
+    <a class="button" href="rapport.pdf">Lees het rapport (pdf)</a>
+  </section>
+
+  <section class="item">
+    <div class="picture sheet"><img src="infographic.png" width="720" height="720" alt="De voorkant van de infographic, met een kaart van de omgeving van De Majoor"></div>
+    <h2>De infographic</h2>
+    <p>Het rapport op één blad voor de gemeenteraad: wat er rond De Majoor ligt, welke opvang er samenkomt en wat de boodschap van het buurtcomité is.</p>
+    <a class="button" href="infographic.pdf">Bekijk de infographic (pdf)</a>
+  </section>
+
+  <section class="item">
+    <div class="picture"><img src="voorbeeld.png" width="1440" height="900" alt="De zoekkaart, met links de schuifjes en rechts de gebouwen die voldoen"></div>
+    <h2>De zoekkaart</h2>
+    <p>Stel zelf de eisen voor een nachtopvang in en zie meteen welke gebouwen of andere plekken in de gemeente voldoen. De kaart begint met de eisen van de gemeente.</p>
+    <a class="button" href="kaart/index.html">Open de zoekkaart</a>
+  </section>
+</main>
+
+<footer>
+  Deze pagina is niet van de gemeente Ede. <a id="changes" hidden>Versies en wijzigingen</a>
+</footer>
+
+<script>
+  "use strict";
+  // On GitHub Pages the address tells which repository this is, and so where the list of changes is.
+  const account = /^([^.]+)\.github\.io$/.exec(location.hostname)?.[1];
+  const repository = location.pathname.split("/")[1];
+  if (account && repository) {
+    const link = document.getElementById("changes");
+    link.href = `https://github.com/${account}/${repository}/commits`;
+    link.hidden = false;
+  }
+</script>
+</body>
+</html>

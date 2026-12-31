@@ -1,0 +1,2 @@
+# Leaves line endings alone, because code/inputs/sources.json has the hashes of these files.
+code/inputs/* -text
